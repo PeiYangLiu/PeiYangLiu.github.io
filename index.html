@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peiyang Liu | 刘培阳 - Trustworthy RAG · PKU Ph.D. Student</title>
+    <meta name="description" content="Peiyang Liu (刘培阳) is a Ph.D. student at Peking University building Trustworthy RAG — retrieval-augmented systems that are faithful, robust, attributable, secure, and efficient. 北京大学博士，致力于构建可信赖的检索增强生成（Trustworthy RAG）系统。">
+    <meta name="keywords" content="Peiyang Liu, 刘培阳, Trustworthy RAG, T-RAG, 可信赖RAG, Faithful RAG, Robust RAG, Attributable RAG, Secure RAG, Peking University, PKU, 北京大学, RAG, Retrieval-Augmented Generation, 检索增强生成, LLM, Large Language Model, 大模型, LLM Reasoning, Information Retrieval, 信息检索, Post-Training, Reward Model, Dense Retrieval, Text Embedding, Knowledge Computing Lab, Wei Ye, 叶蔚">
+    <meta name="author" content="Peiyang Liu (刘培阳)">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://lpy.pxsec.cn/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Peiyang Liu | 刘培阳 — Trustworthy RAG">
+    <meta property="og:description" content="Ph.D. student at Peking University building Trustworthy RAG (T-RAG): faithful, robust, attributable, secure, and efficient retrieval-augmented systems.">
+    <meta property="og:url" content="https://lpy.pxsec.cn/">
+    <meta property="og:image" content="https://lpy.pxsec.cn/avatar.jpg?v=93952261938d">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="profile:first_name" content="Peiyang">
+    <meta property="profile:last_name" content="Liu">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Peiyang Liu | 刘培阳 — Trustworthy RAG">
+    <meta name="twitter:description" content="Ph.D. student at Peking University building Trustworthy RAG (T-RAG): faithful, robust, attributable, secure, and efficient retrieval-augmented systems.">
+    <meta name="twitter:image" content="https://lpy.pxsec.cn/avatar.jpg?v=93952261938d">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Peiyang Liu",
+      "alternateName": "刘培阳",
+      "url": "https://lpy.pxsec.cn/",
+      "@id": "https://lpy.pxsec.cn/#person",
+      "sameAs": [
+        "https://scholar.google.com/citations?user=tVlI014AAAAJ",
+        "https://github.com/PeiYangLiu",
+        "https://openreview.net/profile?id=~Peiyang_Liu1"
+      ],
+      "image": "https://lpy.pxsec.cn/avatar.jpg?v=93952261938d",
+      "email": "liupeiyang@pku.edu.cn",
+      "jobTitle": "Ph.D. Student",
+      "description": "Ph.D. student building Trustworthy RAG (T-RAG) — retrieval-augmented systems that are faithful, robust, attributable, secure, and efficient.",
+      "hasOccupation": {
+        "@type": "Occupation",
+        "name": "Trustworthy RAG Researcher"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Peking University",
+        "department": "School of Software and Microelectronics, National Engineering Research Center for Software Engineering",
+        "url": "https://se.pku.edu.cn/"
+      },
+      "knowsAbout": [
+        "Trustworthy RAG",
+        "Faithful RAG",
+        "Robust RAG",
+        "Attributable RAG",
+        "Secure RAG",
+        "Retrieval-Augmented Generation",
+        "Large Language Models",
+        "LLM Reasoning",
+        "Post-Training",
+        "Information Retrieval",
+        "Text Embedding",
+        "Dense Retrieval"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Peking University"
+      }
+    }
+    </script>
+        <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #ffffff;
+            --bg-subtle: #f6f8fa;
+            --bg-tint: #eef3f7;
+            --text: #14191f;
+            --text-body: #374151;
+            --text-muted: #64707d;
+            --line: #e5e8ec;
+            --line-strong: #cfd6de;
+            --accent: #1d4ed8;
+            --accent-deep: #1e40af;
+            --accent-soft: #eff4ff;
+            --emerald: #0f766e;
+            --emerald-soft: #ecfdf5;
+            --crimson: #b91c1c;
+            --crimson-soft: #fef2f2;
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --violet: #6d28d9;
+            --violet-soft: #f5f3ff;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+            --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif SC", "Songti SC", serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-sm: 4px;
+            --radius: 8px;
+            --max-w: 1000px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 15px;
+            overflow-x: clip;
+        }
+
+        .hero-copy, .about-text, .about-aside, .pub-item, .pub-title, .pub-authors, .pub-venue {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        a { color: inherit; }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Bilingual visibility */
+        [data-lang-zh] { display: none; }
+        body.zh [data-lang-en] { display: none; }
+        body.zh [data-lang-zh] { display: revert; }
+        .pillar-zh { display: none; }
+        body.zh .pillar-name { display: none; }
+        body.zh .pillar-zh { display: block; }
+
+        /* Sticky top navigation bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .brand-sub {
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--line-strong);
+            background: var(--bg);
+            color: var(--text-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Layout bands */
+        .band {
+            width: 100%;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .band-subtle {
+            background: var(--bg-subtle);
+        }
+
+        .wrap {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* Hero / Profile Header */
+        .hero-band {
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero {
+            padding: 52px 0 48px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 232px;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--emerald);
+            margin-bottom: 12px;
+        }
+
+        .hero-kicker-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald);
+            flex-shrink: 0;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 2.55rem;
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: 0;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 .sub-name {
+            font-family: var(--font-sans);
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-left: 10px;
+        }
+
+        .hero-affil {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .hero-mission {
+            font-size: 1.02rem;
+            line-height: 1.72;
+            color: var(--text-body);
+            padding-left: 14px;
+            border-left: 3px solid var(--accent);
+            margin-bottom: 24px;
+            max-width: 640px;
+        }
+
+        .hero-mission .hl {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .hero-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .hero-link.primary {
+            background: var(--text);
+            border-color: var(--text);
+            color: #ffffff;
+        }
+
+        .hero-link.primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Stats strip */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            max-width: 540px;
+        }
+
+        .stat-item {
+            padding-right: 16px;
+        }
+
+        .stat-item + .stat-item {
+            padding-left: 18px;
+            border-left: 1px solid var(--line);
+        }
+
+        .stat-num {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .stat-label.tier-a-text { color: var(--crimson); font-weight: 600; }
+        .stat-label.tier-b-text { color: var(--amber); font-weight: 600; }
+
+        /* Portrait photo */
+        .portrait-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .portrait-frame {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--bg-subtle);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 62% 62%;
+            transform: scale(1.18);
+            transform-origin: 62% 64%;
+            display: block;
+        }
+
+        .portrait-caption {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Section scaffolding */
+        section.section-block {
+            padding: 48px 0;
+            scroll-margin-top: 66px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: 0;
+        }
+
+        .section-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* About section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text {
+            color: var(--text-body);
+            font-size: 0.96rem;
+            line-height: 1.85;
+        }
+
+        .about-text p + p {
+            margin-top: 14px;
+        }
+
+        .about-text a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(29, 78, 216, 0.28);
+            transition: border-color 0.15s ease;
+        }
+
+        .about-text a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .about-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .about-aside {
+            border-left: 1px solid var(--line);
+            padding-left: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .aside-item-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .aside-item-value {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .aside-item-value a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .aside-item-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Research section: clean editorial layout, no nested cards */
+        .flagship-block {
+            margin-bottom: 36px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .flagship-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .flagship-title {
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .flagship-subtitle {
+            color: var(--text-body);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            max-width: 720px;
+            margin-bottom: 24px;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .pillar {
+            padding-top: 14px;
+            border-top: 2px solid var(--line-strong);
+            transition: border-color 0.2s ease;
+        }
+
+        .pillar:hover {
+            border-top-color: var(--accent);
+        }
+
+        .pillar-head {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .pillar-name,
+        .pillar-zh {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .pillar-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.58;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            font-size: 0.76rem;
+            color: var(--text-body);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 2px 9px;
+            font-weight: 500;
+        }
+
+        .research-secondary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .research-item {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.15s ease;
+        }
+
+        .research-item:hover {
+            border-color: var(--line-strong);
+        }
+
+        .research-item-title {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .research-item-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.68;
+        }
+
+        .research-item .tags {
+            margin-top: 16px;
+        }
+
+        .research-item .tag {
+            background: var(--bg-subtle);
+        }
+
+        /* Publications section */
+        .pub-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 18px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+        }
+
+        .pub-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 380px;
+        }
+
+        .search-box .icon-search {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 34px;
+            padding: 0 32px 0 33px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .search-clear.show { display: inline-flex; }
+        .search-clear:hover { color: var(--text); background: var(--bg-subtle); }
+
+        .pub-legend {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pub-legend .me-sample {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: var(--accent);
+            text-underline-offset: 3px;
+        }
+
+        .filter-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            min-width: 52px;
+        }
+
+        .filter-btn {
+            height: 28px;
+            padding: 0 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--line-strong);
+            background: var(--bg);
+            color: var(--text-body);
+            font-size: 0.79rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--text);
+            border-color: var(--text);
+            color: #ffffff;
+        }
+
+        .filter-btn.tier-a.active { background: var(--crimson); border-color: var(--crimson); }
+        .filter-btn.tier-b.active { background: var(--amber); border-color: var(--amber); }
+        .filter-btn.tier-c.active { background: var(--emerald); border-color: var(--emerald); }
+        .filter-btn.tier-findings.active { background: var(--violet); border-color: var(--violet); }
+        .filter-btn.tier-preprint.active { background: #475569; border-color: #475569; }
+        .filter-btn.author-first.active { background: var(--accent); border-color: var(--accent); }
+
+        .filter-btn .count {
+            font-size: 0.72rem;
+            font-family: var(--font-mono);
+            opacity: 0.72;
+        }
+
+        .filter-btn.active .count { opacity: 0.92; }
+        .filter-btn.zero { opacity: 0.42; }
+
+        .pub-empty {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .pub-empty.show { display: block; }
+
+        /* Year divider & paper entries */
+        .pub-year-divider {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pub-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+            transition: background 0.15s ease;
+        }
+
+        .pub-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .pub-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            line-height: 1.48;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .pub-authors {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.62;
+            margin-bottom: 8px;
+        }
+
+        .pub-authors .me {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: rgba(29, 78, 216, 0.55);
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1.5px;
+        }
+
+        .pub-venue {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.55;
+        }
+
+        .venue-tag,
+        .ccf-tag,
+        .findings-tag,
+        .preprint-tag,
+        .oral-tag {
+            display: inline-flex;
+            align-items: center;
+            height: 21px;
+            padding: 0 7px;
+            border-radius: var(--radius-sm);
+            font-style: normal;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .venue-tag {
+            background: var(--accent-soft);
+            color: var(--accent-deep);
+            border: 1px solid rgba(29, 78, 216, 0.16);
+        }
+
+        .ccf-a {
+            background: var(--crimson-soft);
+            color: var(--crimson);
+            border: 1px solid rgba(185, 28, 28, 0.18);
+        }
+
+        .ccf-b {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border: 1px solid rgba(180, 83, 9, 0.2);
+        }
+
+        .ccf-c {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+        }
+
+        .findings-tag {
+            background: var(--violet-soft);
+            color: var(--violet);
+            border: 1px solid rgba(109, 40, 217, 0.18);
+        }
+
+        .preprint-tag {
+            background: var(--bg-subtle);
+            color: #475569;
+            border: 1px solid var(--line-strong);
+        }
+
+        .oral-tag {
+            background: #fef9c3;
+            color: #92400e;
+            border: 1px solid rgba(180, 83, 9, 0.28);
+        }
+
+        .pub-links {
+            margin-top: 9px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pub-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 25px;
+            padding: 0 9px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--line-strong);
+            background: var(--bg);
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.77rem;
+            font-weight: 500;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+        }
+
+        .pub-links a::after {
+            content: "\2197";
+            font-size: 0.72rem;
+            opacity: 0.6;
+        }
+
+        .pub-links a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Contact section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .contact-item {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+            transition: border-color 0.15s ease, background 0.15s ease;
+            min-width: 0;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--bg);
+            border-color: rgba(29, 78, 216, 0.25);
+        }
+
+        .contact-meta {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .contact-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .contact-value {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        footer {
+            padding: 32px 0 40px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr) 196px;
+                gap: 32px;
+            }
+            .pillars {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .contact-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 680px) {
+            .topbar-inner {
+                padding: 0 16px;
+                height: 52px;
+                gap: 8px;
+            }
+            .brand { font-size: 0.88rem; }
+            .brand-sub { display: none; }
+            .nav-links { gap: 10px; }
+            .nav-links a { font-size: 0.78rem; }
+            .nav-right { gap: 8px; min-width: 0; }
+            .lang-btn { height: 28px; padding: 0 8px; font-size: 0.75rem; gap: 4px; }
+            .lang-btn .icon { width: 13px; height: 13px; }
+            .wrap { padding: 0 16px; }
+
+            .hero {
+                padding: 28px 0 32px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px;
+            }
+            .portrait-col {
+                order: -1;
+                flex-direction: row;
+                align-items: center;
+                gap: 16px;
+            }
+            .portrait-frame {
+                width: 92px;
+                aspect-ratio: 1 / 1;
+                border-radius: 50%;
+                flex-shrink: 0;
+            }
+            .portrait-frame img {
+                object-position: 62% 58%;
+                transform: scale(1.42);
+                transform-origin: 62% 62%;
+            }
+            .hero h1 {
+                font-size: 1.95rem;
+            }
+            .hero h1 .sub-name {
+                display: inline-block;
+                font-size: 1.05rem;
+                margin-left: 6px;
+            }
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px 0;
+                max-width: none;
+            }
+            .stat-item:nth-child(odd) {
+                padding-left: 0;
+                border-left: none;
+            }
+            .about-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px;
+            }
+            .about-aside {
+                border-left: none;
+                border-top: 1px solid var(--line);
+                padding-left: 0;
+                padding-top: 20px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+            .pillars {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px 16px;
+            }
+            .research-secondary {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .filter-label {
+                min-width: 100%;
+                margin-bottom: 2px;
+            }
+            .section-head {
+                flex-direction: column;
+                gap: 4px;
+            }
+            section.section-block {
+                padding: 36px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links a[href="#about"] { display: none; }
+            .nav-links { gap: 10px; }
+            .about-aside { grid-template-columns: minmax(0, 1fr); }
+            .pillars { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 370px) {
+            .nav-links a[href="#contact"] { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#" class="brand">
+                <span data-lang-en>Peiyang Liu <span class="brand-sub">刘培阳</span></span>
+                <span data-lang-zh>刘培阳 <span class="brand-sub">Peiyang Liu</span></span>
+            </a>
+            <div class="nav-right">
+                <nav class="nav-links" aria-label="Primary">
+                    <a href="#about"><span data-lang-en>About</span><span data-lang-zh>关于</span></a>
+                    <a href="#research"><span data-lang-en>Research</span><span data-lang-zh>研究</span></a>
+                    <a href="#publications"><span data-lang-en>Publications</span><span data-lang-zh>论文</span></a>
+                    <a href="#contact"><span data-lang-en>Contact</span><span data-lang-zh>联系</span></a>
+                </nav>
+                <button class="lang-btn" type="button" onclick="toggleLang()" aria-label="Switch language">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg>
+                    <span data-lang-en>中文</span><span data-lang-zh>EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-band">
+        <div class="wrap">
+            <div class="hero">
+                <div class="hero-copy">
+                    <div class="hero-kicker">
+                        <span class="hero-kicker-dot" aria-hidden="true"></span>
+                        <span data-lang-en>Ph.D. Candidate · Peking University</span>
+                        <span data-lang-zh>北京大学 · 博士在读</span>
+                    </div>
+                    <h1>
+                        <span data-lang-en>Peiyang Liu<span class="sub-name">刘培阳</span></span>
+                        <span data-lang-zh>刘培阳<span class="sub-name">Peiyang Liu</span></span>
+                    </h1>
+                    <div class="hero-affil">
+                        <span data-lang-en>School of Software and Microelectronics · National Engineering Research Center for Software Engineering</span>
+                        <span data-lang-zh>软件与微电子学院 · 软件工程国家工程研究中心 · 知识计算实验室</span>
+                    </div>
+                    <p class="hero-mission">
+                        <span data-lang-en>Building <span class="hl">Trustworthy RAG</span> — retrieval-augmented systems that are <em>faithful, robust, attributable, secure, and efficient</em>.</span>
+                        <span data-lang-zh>致力于构建<span class="hl">可信赖 RAG（Trustworthy RAG）</span>——忠实、鲁棒、可归因、安全、高效的检索增强生成系统。</span>
+                    </p>
+                    <div class="hero-links">
+                        <a class="hero-link primary" href="mailto:liupeiyang@pku.edu.cn">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
+                            <span>Email</span>
+                        </a>
+                        <a class="hero-link" href="https://scholar.google.com/citations?user=tVlI014AAAAJ" target="_blank" rel="noopener">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+                            <span>Google Scholar</span>
+                        </a>
+                        <a class="hero-link" href="https://github.com/PeiYangLiu" target="_blank" rel="noopener">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a class="hero-link" href="https://openreview.net/profile?id=~Peiyang_Liu1" target="_blank" rel="noopener">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>
+                            <span>OpenReview</span>
+                        </a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item"><div class="stat-num">441</div><div class="stat-label">Citations</div></div>
+                        <div class="stat-item"><div class="stat-num">35</div><div class="stat-label">Publications</div></div>
+                        <div class="stat-item"><div class="stat-num">15</div><div class="stat-label tier-a-text">CCF-A</div></div>
+                        <div class="stat-item"><div class="stat-num">7</div><div class="stat-label tier-b-text">CCF-B</div></div>
+                    </div>
+                </div>
+                <div class="portrait-col">
+                    <div class="portrait-frame">
+                        <img src="avatar.jpg?v=93952261938d" alt="Peiyang Liu">
+                    </div>
+                    <div class="portrait-caption">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+                        <span data-lang-en>Beijing, China · PKU KCL</span>
+                        <span data-lang-zh>中国 · 北京大学知识计算实验室</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="band">
+            <div class="wrap">
+                <section id="about" class="section-block">
+                    <div class="section-head">
+                        <h2 class="section-title">
+                            <span data-lang-en>About</span><span data-lang-zh>关于我</span>
+                        </h2>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-text">
+                            <p data-lang-en>Hi! I'm Peiyang Liu, a second-year Ph.D. student at the School of Software and Microelectronics, Peking University, advised by Prof. <a href="https://se.pku.edu.cn/kcl/weiye/" target="_blank" rel="noopener">Wei Ye</a> in <a href="https://se.pku.edu.cn/kcl/" target="_blank" rel="noopener">The Knowledge Computing Lab</a>, National Engineering Research Center for Software Engineering.</p>
+                            <p data-lang-en>My research mission is to build <strong>Trustworthy RAG (T-RAG)</strong> — retrieval-augmented systems we can actually deploy in high-stakes domains (medicine, law, finance). Around this mission, I work along <strong>five pillars</strong>: <strong>Faithfulness</strong>, <strong>Robustness</strong>, <strong>Attributability</strong>, <strong>Security</strong>, and <strong>Efficiency</strong>. I am also actively working on <strong>LLM reasoning &amp; post-training</strong> and <strong>large-scale information retrieval</strong>.</p>
+                            <p data-lang-zh>你好！我是刘培阳，目前博士二年级，就读于北京大学软件与微电子学院，导师是软件工程国家工程研究中心<a href="https://se.pku.edu.cn/kcl/" target="_blank" rel="noopener">知识计算实验室</a>的<a href="https://se.pku.edu.cn/kcl/weiye/" target="_blank" rel="noopener">叶蔚</a>老师。</p>
+                            <p data-lang-zh>我的研究使命是构建 <strong>可信赖 RAG（Trustworthy RAG, T-RAG）</strong>——让检索增强生成系统真正能落地于医疗、法律、金融等高风险场景。围绕这一使命，我从五个支柱展开工作：<strong>忠实性</strong>、<strong>鲁棒性</strong>、<strong>可归因性</strong>、<strong>安全性</strong>与<strong>高效性</strong>。同时也在<strong>大模型推理与后训练</strong>与<strong>大规模信息检索</strong>方向持续探索。</p>
+                        </div>
+                        <aside class="about-aside">
+                            <div>
+                                <div class="aside-item-label"><span data-lang-en>Affiliation</span><span data-lang-zh>所在单位</span></div>
+                                <div class="aside-item-value">
+                                    <span data-lang-en>Peking University · School of Software and Microelectronics</span>
+                                    <span data-lang-zh>北京大学 · 软件与微电子学院</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="aside-item-label"><span data-lang-en>Lab &amp; Advisor</span><span data-lang-zh>实验室与导师</span></div>
+                                <div class="aside-item-value">
+                                    <span data-lang-en><a href="https://se.pku.edu.cn/kcl/" target="_blank" rel="noopener">Knowledge Computing Lab</a> · Prof. <a href="https://se.pku.edu.cn/kcl/weiye/" target="_blank" rel="noopener">Wei Ye</a></span>
+                                    <span data-lang-zh><a href="https://se.pku.edu.cn/kcl/" target="_blank" rel="noopener">知识计算实验室</a> · <a href="https://se.pku.edu.cn/kcl/weiye/" target="_blank" rel="noopener">叶蔚</a>教授</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="aside-item-label"><span data-lang-en>Focus Areas</span><span data-lang-zh>主要方向</span></div>
+                                <div class="aside-item-value">
+                                    <span data-lang-en>Trustworthy RAG · LLM Reasoning &amp; Post-Training · Information Retrieval</span>
+                                    <span data-lang-zh>可信赖 RAG · 大模型推理与后训练 · 信息检索</span>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="band band-subtle">
+            <div class="wrap">
+                <section id="research" class="section-block">
+                    <div class="section-head">
+                        <h2 class="section-title">
+                            <span data-lang-en>Research</span><span data-lang-zh>研究方向</span>
+                        </h2>
+                        <span class="section-meta">
+                            <span data-lang-en>3 Core Tracks</span>
+                            <span data-lang-zh>三大主线</span>
+                        </span>
+                    </div>
+
+                    <div class="flagship-block">
+                        <div class="flagship-eyebrow">
+                            <span data-lang-en>Flagship Agenda</span>
+                            <span data-lang-zh>旗舰方向</span>
+                        </div>
+                        <h3 class="flagship-title">
+                            <span data-lang-en>Trustworthy RAG (T-RAG)</span>
+                            <span data-lang-zh>可信赖 RAG (T-RAG)</span>
+                        </h3>
+                        <p class="flagship-subtitle">
+                            <span data-lang-en>Building retrieval-augmented generation systems along <strong>five pillars</strong> so they can be safely deployed in high-stakes domains — medicine, law, and finance.</span>
+                            <span data-lang-zh>以<strong>五个支柱</strong>构建可信赖的 RAG 系统，使其能够可靠地部署于医疗、法律、金融等高风险场景。</span>
+                        </p>
+
+                        <div class="pillars">
+                            <div class="pillar">
+                                <div class="pillar-head">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
+                                    <div class="pillar-name">Faithfulness</div>
+                                    <div class="pillar-zh">忠实性</div>
+                                </div>
+                                <div class="pillar-desc">
+                                    <span data-lang-en>Answers stay faithful to retrieved evidence, no hallucination.</span>
+                                    <span data-lang-zh>答案忠实于检索证据，不产生幻觉。</span>
+                                </div>
+                            </div>
+                            <div class="pillar">
+                                <div class="pillar-head">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+                                    <div class="pillar-name">Robustness</div>
+                                    <div class="pillar-zh">鲁棒性</div>
+                                </div>
+                                <div class="pillar-desc">
+                                    <span data-lang-en>Resilient to noisy, counterfactual, or adversarial retrievals.</span>
+                                    <span data-lang-zh>面对噪声、反事实、对抗检索结果仍能稳定。</span>
+                                </div>
+                            </div>
+                            <div class="pillar">
+                                <div class="pillar-head">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></svg>
+                                    <div class="pillar-name">Attributability</div>
+                                    <div class="pillar-zh">可归因性</div>
+                                </div>
+                                <div class="pillar-desc">
+                                    <span data-lang-en>Every claim traces back to pixel- or token-level evidence.</span>
+                                    <span data-lang-zh>每一条论据可追溯至像素或 token 级证据。</span>
+                                </div>
+                            </div>
+                            <div class="pillar">
+                                <div class="pillar-head">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg>
+                                    <div class="pillar-name">Security</div>
+                                    <div class="pillar-zh">安全性</div>
+                                </div>
+                                <div class="pillar-desc">
+                                    <span data-lang-en>Defends against unauthorized data theft and knowledge-base poisoning.</span>
+                                    <span data-lang-zh>防御未授权数据窃取与知识库投毒。</span>
+                                </div>
+                            </div>
+                            <div class="pillar">
+                                <div class="pillar-head">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>
+                                    <div class="pillar-name">Efficiency</div>
+                                    <div class="pillar-zh">高效性</div>
+                                </div>
+                                <div class="pillar-desc">
+                                    <span data-lang-en>Trustworthy yet deployable — compressed context, scalable inference.</span>
+                                    <span data-lang-zh>可信赖与可部署并存——上下文压缩、可扩展推理。</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tags">
+                            <span class="tag">Faithful RAG</span>
+                            <span class="tag">Robust RAG</span>
+                            <span class="tag">Attributable RAG</span>
+                            <span class="tag">Secure RAG</span>
+                            <span class="tag">Multimodal RAG</span>
+                            <span class="tag">Context Compression</span>
+                        </div>
+                    </div>
+
+                    <div class="research-secondary">
+                        <div class="research-item">
+                            <div>
+                                <h3 class="research-item-title">
+                                    <span data-lang-en>LLM Reasoning &amp; Post-Training</span>
+                                    <span data-lang-zh>大模型推理与后训练</span>
+                                </h3>
+                                <p class="research-item-desc">
+                                    <span data-lang-en>Improving how LLMs learn and reason after pretraining — synthesizing reasoning paths from search trajectories, diagnosing SFT failure modes, designing efficient reward models, and calibrating code generation.</span>
+                                    <span data-lang-zh>提升大模型在预训练之后的学习与推理能力——从搜索轨迹合成推理路径、诊断 SFT 失效模式、设计高效奖励模型，到代码生成的层级校准。</span>
+                                </p>
+                            </div>
+                            <div class="tags">
+                                <span class="tag">Reasoning</span>
+                                <span class="tag">Reward Model</span>
+                                <span class="tag">SFT Analysis</span>
+                                <span class="tag">Code Generation</span>
+                                <span class="tag">Long Context</span>
+                            </div>
+                        </div>
+
+                        <div class="research-item">
+                            <div>
+                                <h3 class="research-item-title">
+                                    <span data-lang-en>Information Retrieval &amp; Text Embedding</span>
+                                    <span data-lang-zh>信息检索与文本嵌入</span>
+                                </h3>
+                                <p class="research-item-desc">
+                                    <span data-lang-en>Large-scale dense retrieval with embedding optimization — label enhancement &amp; smoothing, knowledge distillation, data quality control, and cross-modal retrieval.</span>
+                                    <span data-lang-zh>面向大规模稠密检索的嵌入优化——标签增强与平滑、知识蒸馏、数据质量控制以及跨模态检索。</span>
+                                </p>
+                            </div>
+                            <div class="tags">
+                                <span class="tag">Dense Retrieval</span>
+                                <span class="tag">Text Embedding</span>
+                                <span class="tag">Label Quality</span>
+                                <span class="tag">Knowledge Distillation</span>
+                                <span class="tag">Video Search</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="band">
+            <div class="wrap">
+                <section id="publications" class="section-block">
+                    <div class="section-head">
+                        <h2 class="section-title">
+                            <span data-lang-en>Publications</span><span data-lang-zh>发表论文</span>
+                        </h2>
+                        <span class="section-meta" id="pub-showing"></span>
+                    </div>
+
+                    <div class="pub-controls">
+                        <div class="pub-top-row">
+                            <div class="search-box">
+                                <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                                <input type="search" id="pub-search" class="search-input" placeholder="Filter by title, venue, or author..." aria-label="Filter publications">
+                                <button type="button" id="pub-search-clear" class="search-clear" aria-label="Clear search">
+                                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                                </button>
+                            </div>
+                            <div class="pub-legend">
+                                <span data-lang-en>* equal contribution · <span class="me-sample">underlined</span> denotes myself</span>
+                                <span data-lang-zh>* 共同一作 · <span class="me-sample">下划线加粗</span>为本人</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-rows">
+                            <div class="filter-group">
+                                <span class="filter-label" data-lang-en>Topic</span><span class="filter-label" data-lang-zh>方向</span>
+                                <button class="filter-btn topic-btn active" type="button" data-topic="all"><span data-lang-en>All</span><span data-lang-zh>全部</span></button>
+                                <button class="filter-btn topic-btn" type="button" data-topic="rag"><span data-lang-en>Trustworthy RAG</span><span data-lang-zh>可信赖 RAG</span></button>
+                                <button class="filter-btn topic-btn" type="button" data-topic="reasoning"><span data-lang-en>LLM Reasoning</span><span data-lang-zh>大模型推理</span></button>
+                                <button class="filter-btn topic-btn" type="button" data-topic="ir"><span data-lang-en>Information Retrieval</span><span data-lang-zh>信息检索</span></button>
+                            </div>
+                            <div class="filter-group">
+                                <span class="filter-label" data-lang-en>Tier</span><span class="filter-label" data-lang-zh>等级</span>
+                                <button class="filter-btn tier-btn active" type="button" data-tier="all"><span data-lang-en>All</span><span data-lang-zh>全部</span></button>
+                                <button class="filter-btn tier-btn tier-a" type="button" data-tier="ccf-a">CCF-A</button>
+                                <button class="filter-btn tier-btn tier-b" type="button" data-tier="ccf-b">CCF-B</button>
+                                <button class="filter-btn tier-btn tier-c" type="button" data-tier="ccf-c">CCF-C</button>
+                                <button class="filter-btn tier-btn tier-findings" type="button" data-tier="findings">Findings</button>
+                                <button class="filter-btn tier-btn tier-preprint" type="button" data-tier="preprint">Preprint</button>
+                            </div>
+                            <div class="filter-group">
+                                <span class="filter-label" data-lang-en>Role</span><span class="filter-label" data-lang-zh>角色</span>
+                                <button class="filter-btn author-btn active" type="button" data-author="all"><span data-lang-en>All</span><span data-lang-zh>全部</span></button>
+                                <button class="filter-btn author-btn author-first" type="button" data-author="first"><span data-lang-en>First Author</span><span data-lang-zh>一作</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-empty" id="pub-empty">
+                        <span data-lang-en>No publications match the selected filters.</span>
+                        <span data-lang-zh>没有符合当前筛选条件的论文。</span>
+                    </div>
+
+                    <div class="pub-year-divider">2027</div>
+            <div class="pub-item" data-topic="rag" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">SemantiTrace: Stealthy Copyright Tracing in Black-Box Multimodal RAG via Semantic Parasitism</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">ICLR 2027</span><span class="ccf-tag ccf-a">CCF-A</span> The Fifteenth International Conference on Learning Representations</div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Not All Tokens Should Update the Same Parameters: Prefix-Conditioned Gradient Routing for On-Policy Distillation</div>
+                <div class="pub-authors">Zekai Lin, Long Xiang, Di Liang, <span class="me">Peiyang Liu</span>, Xianjie Wu, Zhanghao Hu, Hongyu Shan, Qiongyi Zhou, Mengze Hong, Weibo Xu, Zijian Li, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">ICLR 2027</span><span class="ccf-tag ccf-a">CCF-A</span> The Fifteenth International Conference on Learning Representations</div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">CoMateEval: Benchmarking LLMs Across Team Roles in Dynamic Multi-Party Collaboration</div>
+                <div class="pub-authors">Xianjie Wu, Zhanghao Hu, Tianle Gu, Wuzhenghong Wen, Xiaohang Xu, Yuhui Wang, Yujia Chen, Naifu Liang, Zeyang Lei, Jie Zhang, Zhenhe Wu, Xianfu Cheng, <span class="me">Peiyang Liu</span>, Zekai Lin, Long Xiang, Mengze Hong, Zijian Li, Hongyu Shan, Qiongyi Zhou, Lin Gui, Tongliang Li, Di Liang, Zhoujun Li, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">ICLR 2027</span><span class="ccf-tag ccf-a">CCF-A</span> The Fifteenth International Conference on Learning Representations</div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">Harmful Content Is Not Enough: Continuation Framing Moderates In-Context Emergent Misalignment</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Ziqiang Cui, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">AAAI 2027</span><span class="ccf-tag ccf-a">CCF-A</span> Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2608.08212" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/icl-em-format-control" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="" data-author="first">
+                <div class="pub-title">Protecting Retrieval-Augmented Generation: A Survey of System Architecture, Defense Mechanisms, and Measured Endpoints</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">EACL 2027</span> Proceedings of the 20th Conference of the European Chapter of the Association for Computational Linguistics</div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">AdaMTP: An Adaptive Training Paradigm for Multi-Token Prediction</div>
+                <div class="pub-authors">Ziqiang Cui, Han Shi, Bowei He, Yu Pan, <span class="me">Peiyang Liu</span>, Shengyin Sun, Yankai Chen, Haoli Bai, Yichun Yin, Xue Liu, Chen Ma</div>
+                <div class="pub-venue"><span class="venue-tag">AAAI 2027</span><span class="ccf-tag ccf-a">CCF-A</span> Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2608.00434" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Progress- and Reliability-Oriented Group Policy Optimization for Agentic Reinforcement Learning</div>
+                <div class="pub-authors">Mingxuan Fan, <span class="me">Peiyang Liu</span></div>
+                <div class="pub-venue"><span class="venue-tag">AAAI 2027</span><span class="ccf-tag ccf-a">CCF-A</span> Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2607.04242" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">SoS-RoPE: Structure-Aware and Serialization-Invariant Positional Encoding for Retrieval-Augmented Generation</div>
+                <div class="pub-authors">Zekai Lin, Long Xiang, Di Liang, <span class="me">Peiyang Liu</span>, Zhanghao Hu, Mengze Hong, Xianjie Wu, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">AAAI 2027</span><span class="ccf-tag ccf-a">CCF-A</span> Proceedings of the 41st Annual AAAI Conference on Artificial Intelligence</div>
+            </div>
+
+            <div class="pub-year-divider">2026</div>
+            <div class="pub-item" data-topic="reasoning" data-tier="preprint" data-author="first">
+                <div class="pub-title">GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Liang Wang, Nan Yang, Furu Wei, Xi Wang, Wei Ye</div>
+                <div class="pub-venue"><span class="preprint-tag">Preprint</span> arXiv:2612.07307, 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2612.07307" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/GoodCodeBench" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-b" data-author="co">
+                <div class="pub-title">Beyond Task Boundaries: Instruction-Level Parameter Isolation for Supervised Fine-Tuning</div>
+                <div class="pub-authors">Zekai Lin, Long Xiang, Di Liang, <span class="me">Peiyang Liu</span>, Zhanghao Hu, Mengze Hong, Xianjie Wu, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">EMNLP 2026</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing</div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-b" data-author="co">
+                <div class="pub-title">Opacity Is Not Privacy: Information-Constrained Latent Communication for Multi-Agent LLM Systems</div>
+                <div class="pub-authors">Yao Gong, Long Xiang, Di Liang, <span class="me">Peiyang Liu</span>, Zekai Lin, Mengze Hong, Xianjie Wu, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">EMNLP 2026</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing</div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="preprint" data-author="first">
+                <div class="pub-title">The Laws of Context Allocation: Causal Measurement and Closed-Loop Orchestration in Generative Search</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="preprint-tag">Preprint</span> arXiv:2608.23252, 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2608.23252" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/ascp" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning rag" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">Learning from Contrasts: Synthesizing Reasoning Paths from Diverse Search Trajectories</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Zhirui Chen, Xi Wang, Di Liang, Youru Li, Zhi Cai, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="ccf-tag ccf-a">CCF-A</span><span class="oral-tag">Oral</span> The 64th Annual Meeting of the Association for Computational Linguistics</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2604.11365" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/CRPS" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="findings" data-author="first">
+                <div class="pub-title">NeuroSym-Cal: Bridging the Reasoning-Execution Gap in Code Generation via Hierarchical Calibration</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Yining Wang, Youru Li, Long Li, Zhi Cai, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: ACL 2026</div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="findings" data-author="co">
+                <div class="pub-title">StructKV: Preserving the Structural Skeleton for Scalable Long-Context Inference</div>
+                <div class="pub-authors">Zhirui Chen, <span class="me">Peiyang Liu</span>, Ling Shao</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: ACL 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2604.06746" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Why Supervised Fine-Tuning Fails to Learn: A Systematic Study of Incomplete Learning in Large Language Models</div>
+                <div class="pub-authors">Chao Xue, Yao Wang, Mengqiao Liu, Di Liang, Xingsheng Han, <span class="me">Peiyang Liu</span>, Xianjie Wu, Chenyao Lu, Lei Jiang, Yu Lu, Haibo Shi, Shuang Liang, Minlong Peng, Flora D. Salim</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="ccf-tag ccf-a">CCF-A</span> The 64th Annual Meeting of the Association for Computational Linguistics</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2604.10079" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="findings" data-author="co">
+                <div class="pub-title">Reason Only When Needed: Efficient Generative Reward Modeling via Model-Internal Uncertainty</div>
+                <div class="pub-authors">Chao Xue, Yao Wang, Mengqiao Liu, Di Liang, Xingsheng Han, <span class="me">Peiyang Liu</span>, Xianjie Wu, Chenyao Lu, Lei Jiang, Yu Lu, Haibo Shi, Shuang Liang, Minlong Peng, Flora D. Salim</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: ACL 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2604.10072" target="_blank">arXiv</a><a href="https://github.com/xccc-8071/reason-only-when-needed" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Parameter Importance is Not Static: Evolving Parameter Isolation for Supervised Fine-Tuning</div>
+                <div class="pub-authors">Zekai Lin, Chao Xue, Di Liang, Xingsheng Han, <span class="me">Peiyang Liu</span>, Xianjie Wu, Lei Jiang, Yu Lu, Bob Simons, Shuang Liang, Minlong Peng</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="ccf-tag ccf-a">CCF-A</span><span class="oral-tag">Oral</span> The 64th Annual Meeting of the Association for Computational Linguistics</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2604.14010" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">Chain of Evidence: Pixel-Level Visual Attribution for Iterative Retrieval-Augmented Generation</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Ziqiang Cui, Xi Wang, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">SIGIR 2026</span><span class="ccf-tag ccf-a">CCF-A</span><span class="oral-tag">Oral</span> Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2605.01284" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/CoE" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">Beyond Semantic Relevance: Counterfactual Risk Minimization for Robust Retrieval-Augmented Generation</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Qiang Yan, Ziqiang Cui, Di Liang, Xi Wang, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">SIGIR 2026</span><span class="ccf-tag ccf-a">CCF-A</span><span class="oral-tag">Oral</span> Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2605.01302" target="_blank">arXiv</a><a href="https://github.com/PeiYangLiu/CoRM-RAG" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="findings" data-author="co">
+                <div class="pub-title">ToolSafe: Enhancing Tool Invocation Safety of LLM-based Agents via Proactive Step-level Guardrail and Feedback</div>
+                <div class="pub-authors">Yutao Mou, Zhangchi Xue, Lijun Li, <span class="me">Peiyang Liu</span>, Shikun Zhang, Wei Ye, Jing Shao</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: ACL 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2601.10156" target="_blank">arXiv</a><a href="https://github.com/MurrayTom/ToolSafe" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="findings" data-author="co">
+                <div class="pub-title">SQL-ASTRA: Alleviating Sparse Feedback in Agentic SQL via Column-Set Matching and Trajectory Aggregation</div>
+                <div class="pub-authors">Long Li, Zhijian Zhou, Jiangxuan Long, <span class="me">Peiyang Liu</span>, Weidi Xu, Zhe Wang, Shirui Pan, Chao Qu</div>
+                <div class="pub-venue"><span class="venue-tag">ACL 2026</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: ACL 2026</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2603.16161" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Less Is More: Elevating RAG via Performance-Driven Context Compression</div>
+                <div class="pub-authors">Ziqiang Cui, Yunpeng Weng, Xing Tang, <span class="me">Peiyang Liu</span>, Shiwei Li, Bowei He, Jiamin Chen, Yansen Zhang, Xiuqiang He, Rui Zhang, Chen Ma</div>
+                <div class="pub-venue"><span class="venue-tag">ICML 2026</span><span class="ccf-tag ccf-a">CCF-A</span> The 43rd International Conference on Machine Learning</div>
+            </div>
+
+            <div class="pub-year-divider">2025</div>
+            <div class="pub-item" data-topic="ir" data-tier="ccf-a" data-author="first">
+                <div class="pub-title">Queries Are Not Alone: Clustering Text Embeddings for Video Search</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Ziqiang Cui, Wei Ye</div>
+                <div class="pub-venue"><span class="venue-tag">SIGIR 2025</span><span class="ccf-tag ccf-a">CCF-A</span><span class="oral-tag">Oral</span> Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval, pp. 874-883</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2510.07720" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="preprint" data-author="first">
+                <div class="pub-title">Who Stole Your Data? A Method for Detecting Unauthorized RAG Theft</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Ziqiang Cui, Di Liang, Wei Ye</div>
+                <div class="pub-venue"><span class="preprint-tag">Preprint</span> arXiv:2510.07728, 2025</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2510.07728" target="_blank">arXiv</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="reasoning" data-tier="ccf-b" data-author="co">
+                <div class="pub-title">Structural Reward Model: Enhancing Interpretability, Efficiency, and Scalability in Reward Modeling</div>
+                <div class="pub-authors">Xiaoyu Liu, Di Liang, Hongyu Shan, <span class="me">Peiyang Liu</span>, Yonghao Liu, Muling Wu, Yuntao Li, Xianjie Wu, Li Miao, Jiangrong Shen, et al.</div>
+                <div class="pub-venue"><span class="venue-tag">EMNLP 2025</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track, pp. 672-685</div>
+                <div class="pub-links"><a href="https://aclanthology.org/2025.emnlp-industry.47/" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="ir" data-tier="ccf-a" data-author="co">
+                <div class="pub-title">Semantic Retrieval Augmented Contrastive Learning for Sequential Recommendation</div>
+                <div class="pub-authors">Ziqiang Cui, Yunpeng Weng, Xing Tang, Xiaokun Zhang, Shiwei Li, <span class="me">Peiyang Liu</span>, Bowei He, Dugang Liu, Weihong Luo, Xiuqiang He, et al.</div>
+                <div class="pub-venue"><span class="venue-tag">NeurIPS 2025</span><span class="ccf-tag ccf-a">CCF-A</span> The 39th Annual Conference on Neural Information Processing Systems</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2503.04162" target="_blank">arXiv</a><a href="https://github.com/ziqiangcui/SRA-CL-NeurIPS25" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="rag" data-tier="preprint" data-author="co">
+                <div class="pub-title">CORE-RAG: Lossless Compression for Retrieval-Augmented LLMs via Reinforcement Learning</div>
+                <div class="pub-authors">Ziqiang Cui, Yunpeng Weng, Xing Tang, <span class="me">Peiyang Liu</span>, Shiwei Li, Bowei He, Jiamin Chen, Yansen Zhang, Xiuqiang He, Chen Ma</div>
+                <div class="pub-venue"><span class="preprint-tag">Preprint</span> arXiv:2508.19282, 2025</div>
+                <div class="pub-links"><a href="https://arxiv.org/abs/2508.19282" target="_blank">arXiv</a><a href="https://github.com/ziqiangcui/CORE-RAG-ICML26" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-year-divider">2024</div>
+            <div class="pub-item" data-topic="ir" data-tier="ccf-c" data-author="first">
+                <div class="pub-title">Unsupervised Corrupt Data Detection for Text Training</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span></div>
+                <div class="pub-venue"><span class="venue-tag">ESWA 2024</span><span class="ccf-tag ccf-c">CCF-C</span> Expert Systems with Applications, Volume 248, 123335</div>
+                <div class="pub-links"><a href="https://doi.org/10.1016/j.eswa.2024.123335" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-year-divider">2023</div>
+            <div class="pub-item" data-topic="ir" data-tier="ccf-b" data-author="first">
+                <div class="pub-title">Retrieval-Based Unsupervised Noisy Label Detection on Text Data</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Jinyu Yang, Lin Wang, Sen Wang, Yunlai Hao, Huihui Bai</div>
+                <div class="pub-venue"><span class="venue-tag">CIKM 2023</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 32nd ACM International Conference on Information and Knowledge Management, pp. 4099-4104</div>
+                <div class="pub-links"><a href="https://dl.acm.org/doi/10.1145/3583780.3615146" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-year-divider">2022</div>
+            <div class="pub-item" data-topic="ir" data-tier="ccf-b" data-author="first">
+                <div class="pub-title">Label Smoothing for Text Mining</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xiangyu Xi, Wei Ye, Shikun Zhang</div>
+                <div class="pub-venue"><span class="venue-tag">COLING 2022</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 29th International Conference on Computational Linguistics, pp. 2210-2219</div>
+                <div class="pub-links"><a href="https://aclanthology.org/2022.coling-1.193/" target="_blank">Paper</a><a href="https://github.com/PeiYangLiu/KWLS" target="_blank">Code</a></div>
+            </div>
+
+            <div class="pub-year-divider">2021</div>
+            <div class="pub-item" data-topic="ir" data-tier="findings" data-author="first">
+                <div class="pub-title">Improving Embedding-based Large-scale Retrieval via Label Enhancement</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Sen Wang, Wei Ye, Xiangyu Xi, Shikun Zhang</div>
+                <div class="pub-venue"><span class="venue-tag">EMNLP 2021</span><span class="findings-tag">Findings</span> Findings of the Association for Computational Linguistics: EMNLP 2021, pp. 133-142</div>
+                <div class="pub-links"><a href="https://aclanthology.org/2021.findings-emnlp.13/" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="ir" data-tier="ccf-b" data-author="first">
+                <div class="pub-title">Distilling Knowledge from BERT into Simple Fully Connected Neural Networks for Efficient Vertical Retrieval</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Xi Wang, Lin Wang, Wei Ye, Xiangyu Xi, Shikun Zhang</div>
+                <div class="pub-venue"><span class="venue-tag">CIKM 2021</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 30th ACM International Conference on Information & Knowledge Management, pp. 3965-3975</div>
+                <div class="pub-links"><a href="https://dl.acm.org/doi/10.1145/3459637.3482092" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-item" data-topic="ir" data-tier="ccf-b" data-author="first">
+                <div class="pub-title">QuadrupletBERT: An Efficient Model For Embedding-Based Large-Scale Retrieval</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Sen Wang, Xi Wang, Wei Ye, Shikun Zhang</div>
+                <div class="pub-venue"><span class="venue-tag">NAACL 2021</span><span class="ccf-tag ccf-b">CCF-B</span> Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pp. 3734-3739</div>
+                <div class="pub-links"><a href="https://aclanthology.org/2021.naacl-main.293/" target="_blank">Paper</a></div>
+            </div>
+
+            <div class="pub-year-divider">2020</div>
+            <div class="pub-item" data-topic="ir" data-tier="ccf-c" data-author="first">
+                <div class="pub-title">Not All Synonyms Are Created Equal: Incorporating Similarity of Synonyms to Enhance Word Embeddings</div>
+                <div class="pub-authors"><span class="me">Peiyang Liu</span>, Wei Ye, Xiangyu Xi, Tong Wang, Jinglei Zhang, Shikun Zhang</div>
+                <div class="pub-venue"><span class="venue-tag">IJCNN 2020</span><span class="ccf-tag ccf-c">CCF-C</span> 2020 International Joint Conference on Neural Networks, pp. 1-8, IEEE</div>
+                <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/9207282" target="_blank">Paper</a></div>
+            </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="band band-subtle">
+            <div class="wrap">
+                <section id="contact" class="section-block">
+                    <div class="section-head">
+                        <h2 class="section-title">
+                            <span data-lang-en>Contact</span><span data-lang-zh>联系方式</span>
+                        </h2>
+                    </div>
+                    <div class="contact-grid">
+                        <a class="contact-item" href="mailto:liupeiyang@pku.edu.cn">
+                            <div class="contact-icon">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
+                            </div>
+                            <div class="contact-meta"><div class="contact-label">Email</div><div class="contact-value">liupeiyang@pku.edu.cn</div></div>
+                        </a>
+                        <a class="contact-item" href="https://scholar.google.com/citations?user=tVlI014AAAAJ" target="_blank" rel="noopener">
+                            <div class="contact-icon">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg>
+                            </div>
+                            <div class="contact-meta"><div class="contact-label">Google Scholar</div><div class="contact-value">Scholar Profile</div></div>
+                        </a>
+                        <a class="contact-item" href="https://openreview.net/profile?id=~Peiyang_Liu1" target="_blank" rel="noopener">
+                            <div class="contact-icon">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>
+                            </div>
+                            <div class="contact-meta"><div class="contact-label">OpenReview</div><div class="contact-value">~Peiyang_Liu1</div></div>
+                        </a>
+                        <a class="contact-item" href="https://github.com/PeiYangLiu" target="_blank" rel="noopener">
+                            <div class="contact-icon">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            </div>
+                            <div class="contact-meta"><div class="contact-label">GitHub</div><div class="contact-value">@PeiYangLiu</div></div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <span>© 2026 Peiyang Liu · Peking University</span>
+            <span>lpy.pxsec.cn</span>
+        </div>
+    </footer>
+
+    <script>
+        function updateLangUI() {
+            const isZh = document.body.classList.contains('zh');
+            document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+            const search = document.getElementById('pub-search');
+            if (search) {
+                search.placeholder = isZh
+                    ? '按标题、会议或作者筛选...'
+                    : 'Filter by title, venue, or author...';
+            }
+            if (window.__updateShowingText) window.__updateShowingText();
+        }
+
+        function toggleLang() {
+            document.body.classList.toggle('zh');
+            const isZh = document.body.classList.contains('zh');
+            try { localStorage.setItem('lang', isZh ? 'zh' : 'en'); } catch (e) {}
+            updateLangUI();
+        }
+
+        // Load saved preference, default to English
+        (function() {
+            let saved = null;
+            try { saved = localStorage.getItem('lang'); } catch (e) {}
+            if (saved === 'zh') {
+                document.body.classList.add('zh');
+            }
+            updateLangUI();
+        })();
+
+        // Active section highlight in sticky topbar
+        (function() {
+            const links = Array.from(document.querySelectorAll('.nav-links a'));
+            const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+            if (!('IntersectionObserver' in window) || !sections.length) return;
+            const map = new Map(sections.map((s, i) => [s, links[i]]));
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        links.forEach(l => l.classList.remove('active'));
+                        const active = map.get(entry.target);
+                        if (active) active.classList.add('active');
+                    }
+                });
+            }, { rootMargin: '-25% 0px -65% 0px' });
+            sections.forEach(s => io.observe(s));
+        })();
+
+        // Publication filters + live search
+        (function() {
+            const state = { topic: 'all', tier: 'all', author: 'all', query: '' };
+            const items = Array.from(document.querySelectorAll('.pub-item'));
+            const dividers = document.querySelectorAll('.pub-year-divider');
+            const emptyEl = document.getElementById('pub-empty');
+            const showingEl = document.getElementById('pub-showing');
+            const searchInput = document.getElementById('pub-search');
+            const searchClear = document.getElementById('pub-search-clear');
+            let lastVisibleCount = items.length;
+
+            const meta = items.map(it => ({
+                topic:  (it.dataset.topic || '').split(/\s+/).filter(Boolean),
+                tier:   it.dataset.tier   || '',
+                author: it.dataset.author || '',
+                text:   (it.textContent || '').toLowerCase(),
+                el: it,
+            }));
+
+            function matchesQuery(m, q) {
+                if (!q) return true;
+                return m.text.includes(q);
+            }
+
+            function countWith(filters) {
+                let n = 0;
+                for (const m of meta) {
+                    if (filters.topic  && filters.topic  !== 'all' && !m.topic.includes(filters.topic)) continue;
+                    if (filters.tier   && filters.tier   !== 'all' && m.tier   !== filters.tier)   continue;
+                    if (filters.author && filters.author !== 'all' && m.author !== filters.author) continue;
+                    if (!matchesQuery(m, filters.query)) continue;
+                    n++;
+                }
+                return n;
+            }
+
+            function updateShowingText() {
+                if (!showingEl) return;
+                const isZh = document.body.classList.contains('zh');
+                if (lastVisibleCount === items.length) {
+                    showingEl.textContent = isZh ? `共 ${items.length} 篇` : `${items.length} papers`;
+                } else {
+                    showingEl.textContent = isZh
+                        ? `显示 ${lastVisibleCount} / ${items.length} 篇`
+                        : `Showing ${lastVisibleCount} of ${items.length}`;
+                }
+            }
+            window.__updateShowingText = updateShowingText;
+
+            function setCount(btn, n) {
+                let c = btn.querySelector('.count');
+                if (!c) {
+                    c = document.createElement('span');
+                    c.className = 'count';
+                    btn.appendChild(c);
+                }
+                c.textContent = n;
+                btn.classList.toggle('zero', n === 0 && !btn.classList.contains('active'));
+            }
+
+            function updateCounts() {
+                document.querySelectorAll('.topic-btn').forEach(btn => {
+                    setCount(btn, countWith({ topic: btn.dataset.topic, tier: state.tier, author: state.author, query: state.query }));
+                });
+                document.querySelectorAll('.tier-btn').forEach(btn => {
+                    setCount(btn, countWith({ topic: state.topic, tier: btn.dataset.tier, author: state.author, query: state.query }));
+                });
+                document.querySelectorAll('.author-btn').forEach(btn => {
+                    setCount(btn, countWith({ topic: state.topic, tier: state.tier, author: btn.dataset.author, query: state.query }));
+                });
+            }
+
+            function applyFilters() {
+                let visibleCount = 0;
+                for (const m of meta) {
+                    const matchTopic  = state.topic  === 'all' || m.topic.includes(state.topic);
+                    const matchTier   = state.tier   === 'all' || m.tier   === state.tier;
+                    const matchAuthor = state.author === 'all' || m.author === state.author;
+                    const show = matchTopic && matchTier && matchAuthor && matchesQuery(m, state.query);
+                    m.el.style.display = show ? '' : 'none';
+                    if (show) visibleCount++;
+                }
+                dividers.forEach((d, i) => {
+                    const next = dividers[i + 1];
+                    let n = d.nextElementSibling;
+                    let hasVisible = false;
+                    while (n && n !== next) {
+                        if (n.classList && n.classList.contains('pub-item') && n.style.display !== 'none') {
+                            hasVisible = true; break;
+                        }
+                        n = n.nextElementSibling;
+                    }
+                    d.style.display = hasVisible ? '' : 'none';
+                });
+                lastVisibleCount = visibleCount;
+                emptyEl.classList.toggle('show', visibleCount === 0);
+                updateShowingText();
+                updateCounts();
+            }
+
+            function bindGroup(selector, stateKey, datasetKey) {
+                document.querySelectorAll(selector).forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state[stateKey] = btn.dataset[datasetKey];
+                        document.querySelectorAll(selector).forEach(b => b.classList.toggle('active', b === btn));
+                        applyFilters();
+                    });
+                });
+            }
+
+            bindGroup('.topic-btn',  'topic',  'topic');
+            bindGroup('.tier-btn',   'tier',   'tier');
+            bindGroup('.author-btn', 'author', 'author');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    state.query = searchInput.value.trim().toLowerCase();
+                    if (searchClear) searchClear.classList.toggle('show', state.query.length > 0);
+                    applyFilters();
+                });
+            }
+            if (searchClear) {
+                searchClear.addEventListener('click', () => {
+                    searchInput.value = '';
+                    state.query = '';
+                    searchClear.classList.remove('show');
+                    applyFilters();
+                    searchInput.focus();
+                });
+            }
+
+            applyFilters();
+        })();
+    </script>
+</body>
+</html>
